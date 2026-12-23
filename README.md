@@ -1,58 +1,54 @@
-Recola Utility Manager
+# Recola Utility Manager
 
-Recola Utility Manager is an Android application built to help landlords manage rental properties, tenants, and utility bills in one place.
-The app was designed as part of a university project with a strong focus on clean architecture, offline usability, and real-world practicality.
+An offline-first Android app that helps landlords manage rental properties, tenants and utility bills in one place. Built with Kotlin and Jetpack Compose as a university team project.
 
-The goal of this project was not just to build an app that works, but to design something that reflects how a landlord would realistically keep track of properties, shared bills, payment deadlines, and tenants — all without relying on a constant internet connection.
+The aim was to reflect how a landlord really keeps track of properties, shared bills, payment deadlines and tenants, without relying on a constant internet connection.
 
+## What it does
 
-Project Overview :
+- Keeps properties, tenants and utility bills in one place.
+- Splits shared bills between tenants.
+- Tracks payment deadlines and overdue bills.
+- Stores everything on the device, so it works offline.
 
-1. Managing multiple rental properties often involves tracking tenants, utility bills, payment deadlines, and shared costs. Recola Utility Manager simplifies this process by providing a centralised property management solution with intelligent bill splitting, overdue tracking, and offline data storage.
+## Architecture
 
-2. The application is built using modern Android development practices and follows a clean MVVM architecture to ensure scalability and maintainability.
+The app follows the MVVM (Model, View, ViewModel) pattern.
 
-Architecture Overview:
+| Layer | Choice |
+|---|---|
+| UI | Jetpack Compose |
+| State and business logic | ViewModels |
+| Local database | Room (SQLite), the single source of truth |
+| Async work | Kotlin Coroutines and Flow |
 
-1. This project follows the MVVM (Model–View–ViewModel) architecture pattern, which keeps the codebase clean and maintainable.
+The structure leaves room for later additions such as cloud sync or authentication without major refactoring.
 
-2. Room (SQLite) is used as the local database and acts as the single source of truth.
+## Run the app
 
-3. ViewModels handle business logic and state management.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sudeepsureshh/recola-utility-manager.git
+   ```
+2. Open the project in Android Studio.
+3. Let Gradle sync.
+4. Run the app.
 
-4. Jetpack Compose is used for building modern, reactive UI screens.
+### Before the first run
 
-5. Kotlin Coroutines & Flow are used for asynchronous operations.
+1. Set the initial version of the database to 1 in `app/src/main/java/com/example/recolautilitymanager/AppDatabase.kt`. The version must be increased each time an entity changes.
+2. Add a sample landlord to the `landlords` table using the App Inspection tool in Android Studio:
+   ```sql
+   INSERT INTO landlords (name, email, phoneNumber, address)
+   VALUES ('Jake Paul', 'jake.paul@example.com', 1234567890, '123 Maple Street, Springfield');
+   ```
 
-6. The app was structured to make future improvements (such as cloud sync or authentication) possible without major refactoring.
+### Note
 
+Images attached in the app should be smaller than 50 KB, because they are stored in the Room (SQLite) database.
 
+## Authors
 
-How to Run the App:
-
-1. Clone the repository
-git clone https://github.com/your-username/recola-utility-manager.git
-
-2. Open the project in Android Studio
-
-3. Let Gradle sync
-
-4. Run the app
-
-Prerequisites:
-
-1. The inital version of the AppDatabase needs to be set to 1, this file is located in the below path
-java/com/example/recolautilitymanager/AppDatabase.kt line number 35
-as it is a new database setup for the user it needs to be updated each and everytime when the entity changes.
-
-2. Add a sample landlord into the landlord entity in the room database, this can be done using the app inspection tool, you can use the below query to perfom this action. 
-INSERT INTO landlords (name, email, phoneNumber, address) VALUES('Jake Paul', 'jake.paul@example.com', 1234567890, '123 Maple Street, Springfield');
-
-To be Noted:
-
-1. Images attached in the application should be less than 50kb, this is due to the room database using SQLite as it cannot handle of pictures of larger data size.
-
-Authors
 1. Rohan Singamsetty
 2. Sudeep Suresh
 3. Yuefei Tian
@@ -60,11 +56,6 @@ Authors
 5. Zixi Li
 6. Zizhuo Liang
 
+## License
 
-License
-
-This project was developed for academic purposes as part of a university module.
-It is not intended for commercial use.
-
-
-
+This project was developed for academic purposes as part of a university module. It is not intended for commercial use.
